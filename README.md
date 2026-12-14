@@ -1,5 +1,7 @@
 # agent-watchdog
 
+[![CI](https://github.com/lasy8888/agent-watchdog/actions/workflows/ci.yml/badge.svg)](https://github.com/lasy8888/agent-watchdog/actions/workflows/ci.yml)
+
 **The reliability layer for local AI agents.**
 
 You can build an agent that works for an hour. Keeping a *fleet* of them alive and
@@ -76,7 +78,7 @@ suppress (cooldown)
 ## Quickstart
 
 ```bash
-git clone https://github.com/<you>/agent-watchdog
+git clone https://github.com/lasy8888/agent-watchdog
 cd agent-watchdog
 python -m pip install -e .
 python -m unittest discover -s tests -v
@@ -115,9 +117,12 @@ three together, and adapters for common agent harnesses.
 
 ## Contributing
 
-Issues and PRs welcome. If you've been burned by a specific "local AI died on day three"
-failure, open an issue describing the *symptom* — that's the most useful input for what to
-build next.
+Issues and PRs welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to run the tests
+and what makes a good change. If you've been burned by a specific "local AI died on day
+three" failure, open an issue describing the *symptom* — that's the most useful input for
+what to build next.
+
+Background: [*Why your local AI agent dies on day three*](docs/blog/2026-12-14-why-local-ai-agents-die.md).
 
 ## License
 

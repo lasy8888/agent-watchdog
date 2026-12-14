@@ -20,6 +20,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/lasy8888/agent-watchdog"
+Repository = "https://github.com/lasy8888/agent-watchdog"
+Issues = "https://github.com/lasy8888/agent-watchdog/issues"
+Changelog = "https://github.com/lasy8888/agent-watchdog/blob/master/CHANGELOG.md"
+
 [project.scripts]
 agent-watchdog = "agentwatchdog.cli:main"
 

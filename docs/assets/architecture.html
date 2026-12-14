@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html,body { margin:0; padding:0; background:#0a0f1e;
+    font-family:"Segoe UI","Microsoft YaHei",sans-serif; color:#e8eefc; }
+  .wrap { width:1360px; padding:34px 34px 40px; }
+  .title { font-size:26px; font-weight:800; letter-spacing:.5px; }
+  .title small { font-size:14px; font-weight:500; color:#8aa0c8; margin-left:12px; }
+  .subtitle { font-size:13px; color:#7f93b8; margin-top:6px; }
+
+  .band { margin-top:16px; border:1px solid #1e2a45; border-radius:14px;
+    background:linear-gradient(180deg,#101a30,#0d1526); padding:12px 16px 14px; position:relative; }
+  .band > .lbl { position:absolute; top:-11px; left:18px; background:#0a0f1e; padding:0 10px;
+    font-size:13px; font-weight:700; color:#7fd0ff; letter-spacing:.5px; }
+  .band.b-user   > .lbl{color:#8fb6ff;}
+  .band.b-squad  > .lbl{color:#ffc85a;}
+  .band.b-bus    > .lbl{color:#3fe0bf;}
+  .band.b-core   > .lbl{color:#ff9db6;}
+  .band.b-wf     > .lbl{color:#c79bff;}
+  .band.b-cap    > .lbl{color:#66b6ff;}
+  .band.b-pers   > .lbl{color:#ffd27f;}
+  .band.b-os     > .lbl{color:#8fe0a0;}
+  .band.b-host   > .lbl{color:#aab6d4;}
+
+  .row { display:flex; gap:10px; flex-wrap:nowrap; }
+  .row.wrap2 { flex-wrap:wrap; }
+
+  .card { flex:1; background:#16223c; border:1px solid #26365a; border-radius:10px;
+    padding:9px 11px; min-width:0; }
+  .card .h { font-size:14px; font-weight:700; }
+  .card .d { font-size:11.5px; color:#9fb0d2; margin-top:3px; line-height:1.45; }
+
+  .role { flex:1; background:#172642; border:1px solid #2c4068; border-radius:10px; padding:10px 10px; }
+  .role .rn { font-size:14.5px; font-weight:800; }
+  .role .re { font-size:10.5px; color:#6f83a8; letter-spacing:.6px; text-transform:uppercase; }
+  .role .rd { font-size:11.5px; color:#a6b6d6; margin-top:5px; line-height:1.45; }
+
+  .wd { background:linear-gradient(180deg,#08312a,#06231e); border:1.5px solid #3fe0bf;
+    box-shadow:0 0 0 1px #3fe0bf55, 0 0 22px #3fe0bf33; }
+  .wd .rn { color:#6ff0cf; }
+  .wd .rd { color:#bfeee2; }
+
+  /* the shipped core */
+  .core { background:linear-gradient(180deg,#3a1420,#2a0e17); border:1.8px solid #ff6f91;
+    box-shadow:0 0 0 1px #ff6f9155, 0 0 26px #ff6f9140; }
+  .core .rn { color:#ff9db6; }
+  .core .badge { display:inline-block; margin-left:6px; font-size:10.5px; font-weight:800;
+    color:#26060e; background:#ff9db6; border-radius:6px; padding:1px 7px; vertical-align:2px; }
+  .core .rd { color:#f3cdd7; }
+
+  .bus { display:flex; align-items:center; gap:12px; padding:10px 14px;
+    background:linear-gradient(90deg,#0c2a24,#103026,#0c2a24); border:1px solid #1f5e50;
+    border-radius:12px; }
+  .bus .spine { flex:1; }
+  .bus .spine .h { font-size:15px; font-weight:800; color:#4ff0c8; }
+  .bus .spine .d { font-size:11.5px; color:#8fd8c6; margin-top:3px; }
+  .bus .chip { font-size:11px; color:#8fe6d2; background:#0a201b; border:1px solid #1f5e50;
+    border-radius:20px; padding:3px 10px; white-space:nowrap; }
+
+  .flow { display:flex; align-items:center; justify-content:center; gap:14px;
+    color:#5f7398; font-size:12px; margin:9px 0 2px; }
+  .flow .ar { font-size:16px; color:#3f80ff; }
+  .flow .lbl { color:#7f93b8; }
+
+  .legend { margin-top:16px; display:flex; gap:22px; flex-wrap:wrap; font-size:12px; color:#90a2c4; }
+  .legend b{color:#cfe0ff;}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="title">Reliability layer for local AI agents <small>operating model &middot; multi-agent, unattended</small></div>
+  <div class="subtitle">Layers: human → role squad → coordination bus → shipped core → workflow &amp; gates → capabilities → persistence → OS watchdog → host</div>
+
+  <!-- Human -->
+  <div class="band b-user">
+    <div class="lbl">Human</div>
+    <div class="row">
+      <div class="card"><div class="h">Input &middot; Direction &middot; Acceptance</div>
+        <div class="d">The human supplies three things only: intent, judgment calls, and final sign-off. Routine detection and execution close their own loop.</div></div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="lbl">task &middot; direction</span><span class="ar">▼</span>
+    <span class="ar">▲</span><span class="lbl">result &middot; readings &middot; evidence</span></div>
+
+  <!-- Squad -->
+  <div class="band b-squad">
+    <div class="lbl">Role squad &middot; each role = a separate session, coordinated over the bus</div>
+    <div class="row">
+      <div class="role"><div class="rn">Dispatcher</div><div class="re">commander</div>
+        <div class="rd">routes work &amp; adjudicates; owns the acceptance gate; does not do the work itself</div></div>
+      <div class="role"><div class="rn">Analyst</div><div class="re">judge</div>
+        <div class="rd">reads readings, triages, turns signals into tasks</div></div>
+      <div class="role"><div class="rn">Forensics</div><div class="re">investigator</div>
+        <div class="rd">collects evidence, pins root cause</div></div>
+      <div class="role"><div class="rn">Executor</div><div class="re">executor</div>
+        <div class="rd">runs builds &amp; changes through a gated platform</div></div>
+      <div class="role wd"><div class="rn">Watchdog</div><div class="re">watchdog</div>
+        <div class="rd">health &amp; rotation &middot; self-heals infrastructure &middot; never touches business decisions</div></div>
+      <div class="role"><div class="rn">Generalist</div><div class="re">ops</div>
+        <div class="rd">flexible fill-in: covers gaps, off-hours shifts, ad-hoc tasks</div></div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="lbl">dispatch / report &middot; all via the bus</span><span class="ar">⇅</span></div>
+
+  <!-- Bus -->
+  <div class="band b-bus">
+    <div class="lbl">Coordination bus</div>
+    <div class="bus">
+      <div class="spine">
+        <div class="h">message bus</div>
+        <div class="d">queue delivery at the recipient's turn boundary; urgent messages can go direct (P0)</div>
+      </div>
+      <span class="chip">queue delivery</span>
+      <span class="chip">dedupe</span>
+      <span class="chip">ID chain (links)</span>
+      <span class="chip">alert gate (cooldown/escalate/recover)</span>
+    </div>
+  </div>
+
+  <!-- SHIPPED CORE -->
+  <div class="band b-core">
+    <div class="lbl">Shipped core &middot; this repository (no dependencies)</div>
+    <div class="row">
+      <div class="card core"><div class="rn">session<span class="badge">shipped</span></div>
+        <div class="rd">KEEP / COMPACT / ROTATE from measurable axes — deterministic, unit-tested</div></div>
+      <div class="card core"><div class="rn">guard<span class="badge">shipped</span></div>
+        <div class="rd">cross-platform single-instance lock; a daemon can't clone itself</div></div>
+      <div class="card core"><div class="rn">notify<span class="badge">shipped</span></div>
+        <div class="rd">cooldown + escalation + recovery state machine; channel-agnostic</div></div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="lbl">calls tools / reads / collects evidence</span><span class="ar">▼</span></div>
+
+  <!-- Workflow & gates -->
+  <div class="band b-wf">
+    <div class="lbl">Workflow &amp; verification gates</div>
+    <div class="row">
+      <div class="card"><div class="h">Run engine</div>
+        <div class="d">compile any task into a run: static-check the criteria (missing/bad = reject) → only declared evidence readings count → gate before the next stage; resumable, state on disk.</div></div>
+      <div class="card" style="flex:0 0 280px"><div class="h">Three gates</div>
+        <div class="d">criterion self-test &middot; provenance (from the execution record only) &middot; egress gate (outbound needs explicit release; corrections go to a human first).</div></div>
+    </div>
+  </div>
+
+  <!-- Capabilities -->
+  <div class="band b-cap">
+    <div class="lbl">Capabilities / tools</div>
+    <div class="row wrap2">
+      <div class="card"><div class="h">Data &amp; queries</div><div class="d">read-only query path with an authorized window</div></div>
+      <div class="card"><div class="h">Browser / automation</div><div class="d">drives real Chrome over CDP; headless rendering</div></div>
+      <div class="card"><div class="h">Logs / search / graph</div><div class="d">log search, indexing, a project knowledge graph</div></div>
+      <div class="card"><div class="h">Model access</div><div class="d">a gateway with a rotating key pool</div></div>
+      <div class="card"><div class="h">Messaging</div><div class="d">IM, email, push — routed through the alert gate</div></div>
+    </div>
+  </div>
+
+  <!-- Persistence -->
+  <div class="band b-pers">
+    <div class="lbl">Persistence / memory</div>
+    <div class="row">
+      <div class="card"><div class="h">Memory</div><div class="d">user / feedback / project / reference + a decision→outcome causal store</div></div>
+      <div class="card"><div class="h">Runtime state</div><div class="d">handoffs &middot; role registry &middot; the bus db &middot; run state &middot; ledgers</div></div>
+      <div class="card"><div class="h">Knowledge assets</div><div class="d">reusable skills / recipes &middot; references &middot; reports</div></div>
+    </div>
+  </div>
+
+  <!-- OS watchdog -->
+  <div class="band b-os">
+    <div class="lbl">OS scheduling &middot; resident, independent of any session</div>
+    <div class="row">
+      <div class="card"><div class="h">Scheduled tasks</div><div class="d">keepers / watchers / rotation / health checks &middot; auth-window keepalive &middot; scheduled self-heal</div></div>
+      <div class="card"><div class="h">Stability rails</div><div class="d">named-mutex / lock to prevent process leaks &middot; no-flash subprocess &middot; script lint</div></div>
+    </div>
+  </div>
+
+  <!-- Host -->
+  <div class="band b-host">
+    <div class="lbl">Host</div>
+    <div class="row">
+      <div class="card"><div class="h">One machine, many sessions</div><div class="d">each role session lives in its own pane; they share one workspace</div></div>
+      <div class="card"><div class="h">Network layers</div><div class="d">public ⟂ private/VPN ⟂ data segment — each independently reachable, each tested separately</div></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#ff6f91"></span><b>Shipped core</b> = the three modules in this repo (session / guard / notify)</span>
+    <span><span class="dot" style="background:#3fe0bf"></span>Bus = the only channel for cross-role collaboration</span>
+    <span><span class="dot" style="background:#8fe0a0"></span>OS watchdog = survives even when every session is offline</span>
+  </div>
+
+</div>
+</body>
+</html>

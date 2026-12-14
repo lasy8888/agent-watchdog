@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-watchdog"
+version = "0.1.0"
+description = "The reliability layer for local AI agents: session lifecycle, single-instance guard, and sane alerting."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "agent-watchdog contributors" }]
+keywords = ["ai-agents", "reliability", "watchdog", "self-healing", "claude-code", "llm-ops", "sre"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.scripts]
+agent-watchdog = "agentwatchdog.cli:main"
+
+[tool.setuptools]
+packages = ["agentwatchdog"]

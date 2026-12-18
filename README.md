@@ -78,6 +78,13 @@ suppress (cooldown)
 ## Quickstart
 
 ```bash
+pip install agentwatchdog        # PyPI distribution name; the command is still `agent-watchdog`
+agent-watchdog session --ctx 95000
+```
+
+Or from source:
+
+```bash
 git clone https://github.com/lasy8888/agent-watchdog
 cd agent-watchdog
 python -m pip install -e .

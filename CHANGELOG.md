@@ -12,6 +12,12 @@ All notable changes to this project are documented here. The format is based on
 - Adapters to read live context/cost from common agent harnesses.
 - Reference systemd / Windows Task Scheduler / launchd examples.
 
+## [0.1.1] - 2026-12-18
+
+### Changed
+- PyPI distribution name is `agentwatchdog` (the name `agent-watchdog` is already taken
+  on PyPI by an unrelated project). The CLI command is still `agent-watchdog`.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
